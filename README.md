@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#081329">
 <title>BABYORAH | Official Creator Website</title>
 <meta name="description" content="The official BABYORAH website — Lekompo dance, music and community.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
@@ -82,7 +82,6 @@ section{padding:78px 0;border-top:1px solid var(--line)}
 .community-panel{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(140deg,rgba(40,87,184,.2),rgba(23,105,224,.12))}
 .community-panel h3{font:700 28px "Playfair Display",serif;margin:0 0 10px}
 .community-panel p{color:var(--muted);font-size:13px;line-height:1.7}
-.join-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .profile{border:1px solid var(--line);border-radius:20px;padding:28px}
 .profile h3{font:700 25px "Playfair Display",serif;margin:0 0 8px}
 .profile p{color:var(--muted);font-size:13px;line-height:1.7}
@@ -90,15 +89,9 @@ section{padding:78px 0;border-top:1px solid var(--line)}
 .notice{font-size:11px!important;color:#91a3c4!important;margin-top:14px}
 footer{border-top:1px solid var(--line);padding:28px 24px;color:var(--muted);font-size:11px}
 .foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;place-items:center;padding:20px}
-.modal.open{display:grid}
-.modal-box{width:min(420px,100%);padding:28px;border-radius:20px;background:#0d1d3b;border:1px solid var(--line)}
-.modal-box h3{font:700 25px "Playfair Display",serif;margin-top:0}
-.modal-box p{font-size:13px;color:var(--muted);line-height:1.6}
-.close{float:right;background:none;color:white;border:0;font-size:22px}
-.modal-box input{width:100%;padding:13px;margin:7px 0;background:#071329;border:1px solid var(--line);border-radius:10px;color:white}
-.modal-box .btn{width:100%;margin-top:10px}
-button:disabled{opacity:.55;cursor:not-allowed}
+.like-button{display:inline-flex;align-items:center;gap:10px}
+.like-button.liked{background:linear-gradient(110deg,#0d4ebd,#287fe8)}
+.heart{font-size:18px}
 @media(max-width:800px){
 .hero{grid-template-columns:1fr;gap:15px;padding-top:65px}
 .hero-art{min-height:340px;grid-row:1}
@@ -132,7 +125,7 @@ main{padding:0 18px}.nav{padding:14px 18px}
 <a href="#about">ABOUT</a>
 <a href="#videos">VIDEOS</a>
 <a href="#community">COMMUNITY</a>
-<a href="#follow">FOLLOW</a>
+<a href="#follow">LIKE</a>
 </div>
 <div style="display:flex;gap:10px;align-items:center">
 <a class="pill" href="https://www.tiktok.com/@toplessorah" target="_blank" rel="noopener">TIKTOK ↗</a>
@@ -153,7 +146,7 @@ main{padding:0 18px}.nav{padding:14px 18px}
 <a class="btn secondary" href="https://www.tiktok.com/@toplessorah" target="_blank" rel="noopener">Visit TikTok ↗</a>
 </div>
 <div class="stats">
-<div class="stat"><strong id="heroFollowerCount">—</strong><small>Website followers</small></div>
+<div class="stat"><strong id="heroLikeCount">0</strong><small>Website likes</small></div>
 <div class="stat"><strong>19</strong><small>Featured videos</small></div>
 <div class="stat"><strong>∞</strong><small>Good energy</small></div>
 </div>
@@ -188,22 +181,21 @@ main{padding:0 18px}.nav{padding:14px 18px}
 <section id="community">
 <div class="section-head">
 <div><div class="eyebrow">THE COMMUNITY</div><h2>Be part of the story.</h2></div>
-<p>Follow the website community as it takes shape. Fan accounts, profiles and community features will be connected to a secure backend.</p>
+<p>A place for supporters to discover BABYORAH's latest content and celebrate the journey together.</p>
 </div>
 <div class="community">
 <div class="community-panel">
-<h3>Join the BABYORAH fan community</h3>
-<p>Fan accounts let supporters sign in and follow BABYORAH on this website. Your website follow is separate from TikTok.</p>
+<h3>Welcome to the BABYORAH community</h3>
+<p>Enjoy the videos, share the website with friends and show your support by pressing the Like button.</p>
 <div class="join-row">
-<button class="btn primary" id="registerBtn">Create fan account</button>
-<button class="btn secondary" id="loginBtn">Sign in</button>
+<a class="btn primary" href="#videos">Explore videos</a>
+<a class="btn secondary" href="#follow">Leave a like</a>
 </div>
-<p class="notice">Email confirmation may be required when creating an account.</p>
 </div>
 <div class="profile">
 <div class="eyebrow">CREATOR PROFILE</div>
 <h3>@toplessorah</h3>
-<p>Follow BABYORAH on TikTok for the latest dance and music posts. The website's fan-follow system is separate from TikTok's follower count.</p>
+<p>Follow BABYORAH on TikTok for the latest dance and music posts.</p>
 <a href="https://www.tiktok.com/@toplessorah" target="_blank" rel="noopener">OPEN TIKTOK PROFILE ↗</a>
 </div>
 </div>
@@ -211,21 +203,22 @@ main{padding:0 18px}.nav{padding:14px 18px}
 
 <section id="follow">
 <div class="section-head">
-<div><div class="eyebrow">FOLLOW BABYORAH</div><h2>Join the website following.</h2></div>
-<p>Follow BABYORAH here on her official website. This count is separate from TikTok followers.</p>
+<div><div class="eyebrow">SHOW YOUR SUPPORT</div><h2>Leave BABYORAH a like.</h2></div>
+<p>Enjoying the website? Press Like to show your support. You can press it again whenever you want.</p>
 </div>
+
 <div class="community-panel" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
 <div>
-<div class="eyebrow">WEBSITE FOLLOWERS</div>
-<h3 style="font:700 42px 'Playfair Display',serif;margin:10px 0" id="followerCount">—</h3>
-<p style="margin:0;color:var(--muted);font-size:13px">People following BABYORAH on this website</p>
+<div class="eyebrow">YOUR WEBSITE LIKES</div>
+<h3 style="font:700 42px 'Playfair Display',serif;margin:10px 0" id="likeCount">0</h3>
+<p style="margin:0;color:var(--muted);font-size:13px">Likes recorded on this device</p>
 </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn primary" id="followBtn">Follow BABYORAH</button>
-<button class="btn secondary" id="unfollowBtn" style="display:none">Following ✓</button>
+<button class="btn primary like-button" id="likeBtn" type="button">
+<span class="heart">♥</span>
+<span>LIKE BABYORAH</span>
+</button>
 </div>
-</div>
-<p class="notice" id="followStatus" aria-live="polite">Loading BABYORAH community...</p>
+<p class="notice" id="likeStatus" aria-live="polite">Your likes are saved on this device.</p>
 </section>
 </main>
 
@@ -236,21 +229,6 @@ main{padding:0 18px}.nav{padding:14px 18px}
 <a href="https://www.tiktok.com/@toplessorah" target="_blank" rel="noopener">@toplessorah ↗</a>
 </div>
 </footer>
-
-<div class="modal" id="authModal">
-<div class="modal-box">
-<button class="close" id="closeModal" aria-label="Close">×</button>
-<div class="eyebrow">BABYORAH COMMUNITY</div>
-<h3 id="modalTitle">Create your fan account</h3>
-<p id="modalText">Use your email and password to access the fan community.</p>
-<div id="authFields">
-<input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
-<input id="authPassword" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
-<button class="btn primary" id="authSubmit">Continue</button>
-<p id="authFeedback" class="notice" aria-live="polite"></p>
-</div>
-</div>
-</div>
 
 <script>
 "use strict";
@@ -316,6 +294,10 @@ videos.forEach((url, i) => {
   grid.appendChild(card);
 });
 
+// ===========================================
+// MOBILE NAVIGATION
+// ===========================================
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("menuBtn").addEventListener("click", () => {
@@ -329,310 +311,54 @@ document.querySelectorAll("#navLinks a").forEach(link => {
 });
 
 // ===========================================
-// SUPABASE CONNECTION
+// BABYORAH LIKE COUNTER
 // ===========================================
 
-// Replace these two placeholders with your real project details.
-// Use the Project URL and Publishable key, never the Secret key.
+const likeBtn = document.getElementById("likeBtn");
+const likeCount = document.getElementById("likeCount");
+const heroLikeCount = document.getElementById("heroLikeCount");
+const likeStatus = document.getElementById("likeStatus");
 
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+let totalLikes = 0;
 
-let supabaseClient = null;
-
-const followBtn = document.getElementById("followBtn");
-const unfollowBtn = document.getElementById("unfollowBtn");
-const followStatus = document.getElementById("followStatus");
-const modal = document.getElementById("authModal");
-
-const countEls = [
-  document.getElementById("followerCount"),
-  document.getElementById("heroFollowerCount")
-];
-
-function showCount(number) {
-  countEls.forEach(element => {
-    element.textContent = Number(number).toLocaleString();
-  });
+try {
+  totalLikes = Number(localStorage.getItem("babyorah_likes")) || 0;
+  if (!Number.isSafeInteger(totalLikes) || totalLikes < 0) {
+    totalLikes = 0;
+  }
+} catch (error) {
+  totalLikes = 0;
 }
 
-function setStatus(message) {
-  followStatus.textContent = message;
+function updateLikeDisplay() {
+  const formatted = totalLikes.toLocaleString();
+
+  likeCount.textContent = formatted;
+  heroLikeCount.textContent = formatted;
 }
 
-function setFollowing(isFollowing) {
-  followBtn.style.display = isFollowing ? "none" : "inline-block";
-  unfollowBtn.style.display = isFollowing ? "inline-block" : "none";
-}
-
-// ===========================================
-// LOAD SECURE PUBLIC FOLLOWER COUNT
-// ===========================================
-
-async function refreshFollowers() {
-  if (!supabaseClient) {
-    setStatus("Supabase is not connected. Add your Project URL and Publishable key.");
-    return;
-  }
-
-  const { data: count, error } =
-    await supabaseClient.rpc("babyorah_follower_count");
-
-  if (error) {
-    setStatus("Could not load follower count. Check your database setup.");
-    console.error("Follower count error:", error.message);
-    return;
-  }
-
-  showCount(count || 0);
-
-  const { data: userData, error: userError } =
-    await supabaseClient.auth.getUser();
-
-  if (userError) {
-    setFollowing(false);
-    setStatus("Follower count loaded. Please sign in to follow.");
-    return;
-  }
-
-  const user = userData.user;
-
-  if (!user) {
-    setFollowing(false);
-    setStatus("Sign in or create a fan account to follow BABYORAH.");
-    return;
-  }
-
-  const { data, error: followError } = await supabaseClient
-    .from("babyorah_follows")
-    .select("id")
-    .eq("fan_id", user.id)
-    .maybeSingle();
-
-  if (followError) {
-    setStatus("Your account is signed in, but follow status could not be checked.");
-    console.error(followError.message);
-    return;
-  }
-
-  setFollowing(!!data);
-  setStatus(data ? "You are following BABYORAH!" : "You are signed in. Follow BABYORAH!");
-}
-
-// ===========================================
-// AUTHENTICATION MODAL
-// ===========================================
-
-function openAuth(mode) {
-  document.getElementById("modalTitle").textContent =
-    mode === "signup" ? "Create your fan account" : "Welcome back";
-
-  document.getElementById("modalText").textContent =
-    mode === "signup"
-      ? "Register with your email address and a password."
-      : "Sign in to your BABYORAH fan account.";
-
-  document.getElementById("authFeedback").textContent = "";
-
-  document.getElementById("authEmail").value = "";
-  document.getElementById("authPassword").value = "";
-
-  document.getElementById("authSubmit").textContent =
-    mode === "signup" ? "Create account" : "Sign in";
-
-  document.getElementById("authSubmit").dataset.mode = mode;
-
-  modal.classList.add("open");
-}
-
-document.getElementById("registerBtn").addEventListener("click", () => {
-  openAuth("signup");
-});
-
-document.getElementById("loginBtn").addEventListener("click", () => {
-  openAuth("login");
-});
-
-document.getElementById("closeModal").addEventListener("click", () => {
-  modal.classList.remove("open");
-});
-
-modal.addEventListener("click", event => {
-  if (event.target === modal) {
-    modal.classList.remove("open");
-  }
-});
-
-// ===========================================
-// REGISTER AND SIGN IN
-// ===========================================
-
-document.getElementById("authSubmit").addEventListener("click", async () => {
-  const feedback = document.getElementById("authFeedback");
-  const submitButton = document.getElementById("authSubmit");
-
-  if (!supabaseClient) {
-    feedback.textContent = "Supabase is not connected. Check your project details in the code.";
-    return;
-  }
-
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const mode = submitButton.dataset.mode;
-
-  if (!email || !password) {
-    feedback.textContent = "Please enter your email and password.";
-    return;
-  }
-
-  if (password.length < 6) {
-    feedback.textContent = "Your password must contain at least 6 characters.";
-    return;
-  }
-
-  submitButton.disabled = true;
-  feedback.textContent = "Please wait...";
+likeBtn.addEventListener("click", () => {
+  totalLikes++;
 
   try {
-    let result;
-
-    if (mode === "signup") {
-      result = await supabaseClient.auth.signUp({ email, password });
-    } else {
-      result = await supabaseClient.auth.signInWithPassword({ email, password });
-    }
-
-    if (result.error) {
-      feedback.textContent = result.error.message;
-      return;
-    }
-
-    if (mode === "signup" && !result.data.session) {
-      feedback.textContent = "Registration received! Check your email to confirm your account before signing in.";
-      return;
-    }
-
-    feedback.textContent = mode === "signup"
-      ? "Your account has been created successfully!"
-      : "You are now signed in!";
-
-    await refreshFollowers();
-
+    localStorage.setItem("babyorah_likes", String(totalLikes));
+    likeStatus.textContent = "Thank you for supporting BABYORAH!";
   } catch (error) {
-    feedback.textContent = "Something went wrong. Please try again.";
-    console.error(error);
-  } finally {
-    submitButton.disabled = false;
+    likeStatus.textContent = "Like counted for this visit, but this browser could not save it.";
   }
+
+  updateLikeDisplay();
+
+  likeBtn.classList.add("liked");
+  likeBtn.innerHTML = '<span class="heart">♥</span><span>LIKED!</span>';
+
+  setTimeout(() => {
+    likeBtn.classList.remove("liked");
+    likeBtn.innerHTML = '<span class="heart">♥</span><span>LIKE BABYORAH</span>';
+  }, 650);
 });
 
-// ===========================================
-// FOLLOW BABYORAH
-// ===========================================
-
-followBtn.addEventListener("click", async () => {
-  if (!supabaseClient) {
-    setStatus("Connect Supabase first.");
-    return;
-  }
-
-  followBtn.disabled = true;
-
-  try {
-    const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
-
-    if (userError || !userData.user) {
-      setStatus("Please sign in or create a fan account first.");
-      openAuth("login");
-      return;
-    }
-
-    const { error } = await supabaseClient
-      .from("babyorah_follows")
-      .insert({ fan_id: userData.user.id });
-
-    if (error && error.code !== "23505") {
-      setStatus("Could not follow BABYORAH. Please try again.");
-      console.error(error.message);
-      return;
-    }
-
-    await refreshFollowers();
-
-  } catch (error) {
-    setStatus("Something went wrong. Please try again.");
-    console.error(error);
-  } finally {
-    followBtn.disabled = false;
-  }
-});
-
-// ===========================================
-// UNFOLLOW BABYORAH
-// ===========================================
-
-unfollowBtn.addEventListener("click", async () => {
-  if (!supabaseClient) return;
-
-  unfollowBtn.disabled = true;
-
-  try {
-    const { data: userData, error: userError } =
-      await supabaseClient.auth.getUser();
-
-    if (userError || !userData.user) {
-      setStatus("Please sign in again.");
-      return;
-    }
-
-    const { error } = await supabaseClient
-      .from("babyorah_follows")
-      .delete()
-      .eq("fan_id", userData.user.id);
-
-    if (error) {
-      setStatus("Could not unfollow. Please try again.");
-      console.error(error.message);
-      return;
-    }
-
-    await refreshFollowers();
-
-  } catch (error) {
-    setStatus("Something went wrong. Please try again.");
-    console.error(error);
-  } finally {
-    unfollowBtn.disabled = false;
-  }
-});
-
-// ===========================================
-// START APPLICATION
-// ===========================================
-
-if (
-  window.supabase &&
-  SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes"https://wvijofpsibnndxzyvlrc.supabase.co/rest/v1/" &&
-  SUPABASE_ANON_KEY &&
-  !SUPABASE_ANON_KEY.includes"sb_publishable_vecmqOcxS8c81k09fN7aMQ_--vMekms"
-) {
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
-
-  supabaseClient.auth.onAuthStateChange(() => {
-    refreshFollowers();
-  });
-
-  refreshFollowers();
-
-} else {
-  setStatus("Add your Supabase Project URL and Publishable key to activate the follower system.");
-  console.warn("BABYORAH Supabase credentials are not configured.");
-}
+updateLikeDisplay();
 
 </script>
 </body>
